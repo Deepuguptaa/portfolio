@@ -360,7 +360,7 @@ img {
 .about-image-wrapper {
     position: relative;
     border-radius: 20px;
-    overflow: hidden;
+    overflow: visible;
     box-shadow: var(--shadow-lg);
 }
 
@@ -381,11 +381,12 @@ img {
 
 .about-image img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 20px;
+    max-width: 450px;
+    height: auto;
     display: block;
-    aspect-ratio: 1/1;
+    margin: auto;
+    border-radius: 20px;
+    object-fit: contain;
 }
 
 .image-overlay {
@@ -983,8 +984,10 @@ footer {
                         </div>
                     </div>
                     
-                    <form class="contact-form" id="contact-form">
-                        <div class="form-group">
+                    <form action="https://formsubmit.co/deepugupta3112@gmail.com" method="POST" class="contact-form" id="contact-form">
+                        <input type="hidden" name="_captcha" value="false">
+                         <input type="hidden" name="_next" value="https://deepugupta-portfolio.netlify.app/">
+                         <div class="form-group">
                             <label for="name">Name</label>
                             <input type="text" id="name" name="name" required placeholder="John Doe">
                         </div>
@@ -1125,24 +1128,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 6. Form Submission Prevention (Placeholder)
-    const contactForm = document.getElementById('contact-form');
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const btn = contactForm.querySelector('.btn-submit');
-            const originalText = btn.innerHTML;
-            
-            // Simple visual feedback
-            btn.innerHTML = '<span>Sent Successfully!</span> <i class="fa-solid fa-check"></i>';
-            btn.style.background = '#4caf50';
-            contactForm.reset();
-
-            setTimeout(() => {
-                btn.innerHTML = originalText;
-                btn.style.background = '';
-            }, 3000);
-        });
-    }
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+    contactForm.addEventListener('submit', () => {
+        const btn = contactForm.querySelector('.btn-submit');
+        btn.innerHTML = '<span>Sending...</span> <i class="fa-solid fa-spinner fa-spin"></i>';
+        btn.disabled = true;
+    });
+}  
 });
 
     </script>
